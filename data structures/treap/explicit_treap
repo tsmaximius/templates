@@ -1,0 +1,53 @@
+#include <iostream>
+#include <cmath>
+#include <random>
+
+using namespace std;
+using ll = long long;
+mt19937 mt(67);
+
+struct treap {
+    ll x, y;
+
+    treap *l = nullptr, *r = nullptr;
+
+    treap(ll x) : x(x), y(mt()) {}
+};
+
+void split(treap *t, treap *&l, treap *&r, ll x) {
+    if (t == nullptr) {
+        l = nullptr;
+        r = nullptr;
+        return;
+    }
+
+    if (t->x >= x) {
+        split(t->l, l, t->l, x);
+        r = t;
+    } else {
+        split(t->r, t->r, r, x);
+        l = t;
+    }
+}
+
+void merge(treap *&t, treap *l, treap *r) {
+    if (l == nullptr) {
+        t = r;
+        return;
+    }
+
+    if (r == nullptr) {
+        t = l;
+        return;
+    }
+
+    if (l->y > r->y) {
+        merge(l->r, l->r, r);
+        t = l;
+    } else {
+        merge(r->l, l, r->l);
+        t = r;
+    }
+}
+
+int main() {}
