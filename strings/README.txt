@@ -1,0 +1,1 @@
+this is not my code in lcp and lcp_fast. I can't be sure that it's correct, use it carefully

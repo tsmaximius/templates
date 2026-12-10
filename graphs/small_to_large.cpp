@@ -28,6 +28,11 @@ struct graph {
         }
     }
 
+    void add(int a, int b) {
+        g[a].push_back(b);
+        g[b].push_back(a);
+    }
+
     void dfs0(int a, int p) {
         sz[a] = 1;
         for (auto b : g[a]) {
